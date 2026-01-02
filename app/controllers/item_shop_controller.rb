@@ -12,10 +12,19 @@ class ItemShopController < ApplicationController
   end
 
   def add_item
-  @item = Item.find(params[:id])
-  current_user.inventories.create(item: @item)
-  redirect_to item_shop_path(@item.game), notice: "Przedmiot dodany do ekwipunku!"
-end
+    @item = Item.find(params[:id])
+    price = @item.price || 0
+
+    if current_user.balance >= price
+      ActiveRecord::Base.transaction do
+        current_user.update!(balance: current_user.balance - price)
+        current_user.inventories.create!(item: @item)
+      end
+      redirect_to item_shop_path(@item.game), notice: "Kupiono przedmiot za #{price} PLN!"
+    else
+      redirect_to item_shop_path(@item.game), alert: "Niewystarczające środki (Koszt: #{price} PLN)."
+    end
+  end
 
 
   private

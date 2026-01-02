@@ -39,9 +39,10 @@ Rails.application.routes.draw do
     post 'add_item', on: :member
   end
 
-  get 'my_inventory', to: 'inventories#index'
-
-
+  # Dla portfela
+  resource :wallet, only: [:show], controller: 'wallet' do
+    post :top_up
+  end
 
   # Auth
   post 'signup', to: 'users#create'

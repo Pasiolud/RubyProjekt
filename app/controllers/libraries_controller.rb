@@ -14,12 +14,18 @@ class LibrariesController < ApplicationController
 
   def create
     game = Game.find(params[:game_id])
+    price = game.price || 0
     
-    if current_user.games.include?(game)
+    if current_user.games.exists?(game.id)
       redirect_to games_path, alert: "#{game.title} już jest w Twojej bibliotece."
+    elsif current_user.balance >= price
+      ActiveRecord::Base.transaction do
+        current_user.update!(balance: current_user.balance - price)
+        current_user.libraries.create!(game: game, purchase_date: Date.today, status: 'owned')
+      end
+      redirect_to games_path, notice: "Kupiono grę #{game.title} za #{price} PLN!"
     else
-      current_user.libraries.create(game: game)
-      redirect_to games_path, notice: "#{game.title} dodano do biblioteki!"
+      redirect_to games_path, alert: "Niewystarczające środki na zakup gry (Cena: #{price} PLN)."
     end
   end
 

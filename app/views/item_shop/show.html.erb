@@ -1,16 +1,19 @@
 <h1>Sklep z przedmiotami – <%= @game.title %></h1>
+<p>Twój portfel: <strong><%= current_user.balance %> PLN</strong> | <%= link_to "Doładuj", wallet_path %></p>
 
 <% if @items.any? %>
   <ul>
     <% @items.each do |item| %>
       <% quantity = current_user.inventories.where(item: item).count %>
+      <% quantity = @inventory_counts[item.id] || 0 %>
+      <% price = item.price || 0 %>
       <li>
-        <%= item.name %>
+        <strong><%= item.name %></strong> - Cena: <%= price %> PLN
         <% if quantity > 0 %>
           (Ilość w ekwipunku: <%= quantity %>)
         <% end %>
 
-        <%= button_to "Dodaj do ekwipunku", add_item_item_shop_path(item), method: :post, data: { turbo: false } %>
+        <%= button_to "Kup", add_item_item_shop_path(item), method: :post, data: { turbo: false }, disabled: (current_user.balance < price) %>
       </li>
     <% end %>
   </ul>
