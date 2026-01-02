@@ -1,0 +1,18 @@
+<h1>Lista gier</h1>
+
+<ul>
+  <% @games.each do |game| %>
+    <li>
+      <strong><%= game.title %></strong>
+      (<%= link_to "Zobacz szczegóły", game_path(game) %>)
+      
+      <% if current_user %>
+        <% if current_user.games.include?(game) %>
+          <button disabled>W bibliotece</button>
+        <% else %>
+          <%= button_to "Dodaj do biblioteki", libraries_path(game_id: game.id), method: :post, data: { turbo: false } %>
+        <% end %>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

@@ -1,0 +1,24 @@
+<h1>Grupy</h1>
+
+<h2>Utwórz nową grupę</h2>
+
+<%= form_with model: Group.new, url: groups_path, data: { turbo: false } do |f| %>
+  <div>
+    <%= f.label :name, "Nazwa grupy" %><br>
+    <%= f.text_field :name %>
+  </div>
+  <%= f.submit "Utwórz grupę" %>
+<% end %>
+
+<hr>
+
+<h2>Dostępne grupy</h2>
+
+<ul>
+  <% @groups.each do |group| %>
+    <li>
+      <strong><%= group.name %></strong>
+      (<%= link_to "Wejdź", group_path(group) %>)
+    </li>
+  <% end %>
+</ul>

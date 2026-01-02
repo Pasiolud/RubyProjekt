@@ -1,0 +1,19 @@
+<h1>Twoja biblioteka gier</h1>
+
+<% if @games.any? %>
+  <ul>
+    <% @games.each do |game| %>
+      <% library_entry = current_user.libraries.find_by(game_id: game.id) %>
+      <li>
+        <strong><%= game.title %></strong>
+        (<%= link_to "Zobacz szczegóły", game_path(game) %>)
+
+        <% if library_entry %>
+          <%= button_to "Usuń z biblioteki", library_path(library_entry), method: :delete, data: { turbo: false } %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Twoja biblioteka jest pusta.</p>
+<% end %>

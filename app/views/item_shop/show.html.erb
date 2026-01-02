@@ -1,0 +1,21 @@
+<h1>Sklep z przedmiotami – <%= @game.title %></h1>
+
+<% if @items.any? %>
+  <ul>
+    <% @items.each do |item| %>
+      <% quantity = current_user.inventories.where(item: item).count %>
+      <li>
+        <%= item.name %>
+        <% if quantity > 0 %>
+          (Ilość w ekwipunku: <%= quantity %>)
+        <% end %>
+
+        <%= button_to "Dodaj do ekwipunku", add_item_item_shop_path(item), method: :post, data: { turbo: false } %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Brak przedmiotów w tej grze.</p>
+<% end %>
+
+<%= link_to "Powrót do wyboru gry", item_shop_index_path %>

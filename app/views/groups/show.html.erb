@@ -1,0 +1,52 @@
+<h1><%= @group.name %></h1>
+
+<p><strong>Twórca:</strong> <%= @group.users.first.email %></p>
+
+<hr>
+
+<h3>Wpisy</h3>
+
+<% @group.group_posts.each do |post| %>
+  <p>
+    <strong><%= post.user.name %></strong>
+    (<%= post.created_at.strftime("%d.%m.%Y %H:%M") %>)<br>
+    <%= post.content %>
+  </p>
+
+  <% if post.user == current_user %>
+    <%= button_to "Usuń",
+      group_group_post_path(@group, post),
+      method: :delete,
+      data: { turbo: false } %>
+  <% end %>
+<% end %>
+
+<hr>
+
+<% if @group.users.include?(current_user) %>
+  <h3>Dodaj wpis</h3>
+
+  <%= form_with model: [@group, GroupPost.new], data: { turbo: false } do |f| %>
+    <%= f.text_area :content %><br>
+    <%= f.submit "Dodaj wpis" %>
+  <% end %>
+<% end %> <!-- tutaj zamykamy if -->
+
+<hr>
+
+<h2>Członkowie</h2>
+
+<ul>
+  <% @group.users.each do |user| %>
+    <li>
+      <%= user.email %>
+
+      <% if current_user == @group.users.first && user != current_user %>
+        <%= button_to "Usuń",
+            remove_user_group_path(@group, user_id: user.id),
+            method: :delete,
+            data: { turbo: false } %>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

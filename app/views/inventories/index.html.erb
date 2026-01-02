@@ -1,0 +1,20 @@
+<h1>Twój ekwipunek</h1>
+
+<% if @games.any? %>
+  <% @games.each do |game| %>
+    <h2><%= game.title %></h2>
+    <ul>
+      <% game.items.each do |item| %>
+        <% quantity = current_user.inventories.where(item: item).count %>
+        <li>
+          <%= item.name %>
+          <% if quantity > 0 %>
+            (Ilość: <%= quantity %>)
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+<% else %>
+  <p>Nie masz jeszcze żadnych gier w bibliotece.</p>
+<% end %>

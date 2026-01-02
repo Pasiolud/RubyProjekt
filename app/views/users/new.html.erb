@@ -1,0 +1,33 @@
+<h1>Zarejestruj się</h1>
+
+<%= form_with model: @user, url: signup_path, data: { turbo: false } do |f| %>
+  <% if @user.errors.any? %>
+    <div style="color: red;">
+      <h2>Błędy:</h2>
+      <ul>
+        <% @user.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name %><br>
+    <%= f.text_field :name %>
+  </div>
+
+  <div>
+    <%= f.label :email %><br>
+    <%= f.email_field :email %>
+  </div>
+
+  <div>
+    <%= f.label :password %><br>
+    <%= f.password_field :password %>
+  </div>
+
+  <div>
+    <%= f.submit "Zarejestruj się" %>
+  </div>
+<% end %>

@@ -1,0 +1,57 @@
+<h1><%= @game.title %></h1>
+
+<p>
+  <strong>Wydawca:</strong> <%= @game.publisher.name if @game.publisher %><br>
+  <strong>Data premiery:</strong> <%= @game.release_date %>
+</p>
+
+<h2>Przedmioty w grze</h2>
+
+<% @game.items.each do |item| %>
+  <p>
+    <%= item.name %>
+    <% if current_user && current_user.inventories.exists?(item: item) %>
+       <span>Już w ekwipunku</span>
+    <% end %>
+  </p>
+<% end %>
+
+
+<hr>
+
+<h2>Recenzje</h2>
+
+<% if @game.reviews.any? %>
+  <ul>
+    <% @game.reviews.each do |review| %>
+      <li>
+        <strong><%= review.user.name %>:</strong>
+        <%= review.content %> 
+        <% if review.rating %> - Ocena: <%= review.rating %>/10 <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Brak recenzji dla tej gry.</p>
+<% end %>
+
+<% if current_user %>
+  <hr>
+  <h3>Dodaj recenzję</h3>
+  <%= form_with model: [@game, Review.new], local: true do |f| %>
+    <div>
+      <%= f.label :content, "Treść recenzji" %><br>
+      <%= f.text_area :content, rows: 3 %>
+    </div>
+    <div>
+      <%= f.label :rating, "Ocena (opcjonalnie, 1-10)" %><br>
+      <%= f.number_field :rating, in: 1..10 %>
+    </div>
+    <div>
+      <%= f.submit "Dodaj recenzję" %>
+    </div>
+  <% end %>
+<% else %>
+  <p><a href="<%= login_path %>">Zaloguj się</a>, aby dodać recenzję.</p>
+<% end %>
+

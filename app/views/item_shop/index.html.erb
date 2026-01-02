@@ -1,0 +1,14 @@
+<h1>Item Shop – wybierz grę</h1>
+
+<% if @games.any? %>
+  <ul>
+    <% @games.each do |game| %>
+      <li>
+        <strong><%= game.title %></strong>
+        (<%= link_to "Otwórz sklep", item_shop_path(game) %>)
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Nie masz jeszcze żadnych gier w bibliotece.</p>
+<% end %>
