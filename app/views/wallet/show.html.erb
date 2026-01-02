@@ -1,0 +1,14 @@
+<h1>Twój Portfel</h1>
+
+<div class="wallet-info">
+  <p>Aktualny stan konta: <strong><%= number_to_currency(current_user.balance, unit: "PLN", format: "%n %u") %></strong></p>
+</div>
+
+<div class="top-up-form">
+  <h3>Doładuj konto (Symulacja)</h3>
+  <%= form_with url: top_up_wallet_path, method: :post, local: true do |f| %>
+    <%= f.label :amount, "Kwota doładowania:" %>
+    <%= f.number_field :amount, step: 0.01, min: 0.01 %>
+    <%= f.submit "Doładuj" %>
+  <% end %>
+</div>
