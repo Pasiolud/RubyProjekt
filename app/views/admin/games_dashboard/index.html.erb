@@ -1,0 +1,32 @@
+<h1>Zarządzaj Grami</h1>
+
+<%= form_with url: admin_games_dashboard_index_path, method: :get, local: true do |form| %>
+  <%= form.label :search, "Szukaj gry:" %>
+  <%= form.text_field :search, value: params[:search] %>
+  <%= form.submit "Szukaj" %>
+<% end %>
+
+<br>
+<%= link_to "Dodaj nową grę", new_admin_game_path %>
+
+<% if @games.any? %>
+  <ul>
+    <% @games.each do |game| %>
+      <li>
+        <% if game.image.attached? %>
+          <%= image_tag game.image, size: "50x50" %>
+        <% end %>
+
+        <%= game.title %> (Cena: <%= number_to_currency(game.price, unit: "PLN", format: "%n %u") %>)
+        <%= link_to "Edytuj", edit_admin_game_path(game) %>
+        <%= button_to "Usuń", admin_game_path(game), method: :delete, data: { confirm: "Czy na pewno chcesz usunąć grę '#{game.title}'?" } %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Brak gier do zarządzania.</p>
+<% end %>
+
+<hr>
+<%= link_to "Wróć do Panelu Administratora", admin_dashboard_path %> |
+<%= link_to "Wróć do strony głównej", root_path %>

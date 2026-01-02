@@ -1,2 +1,13 @@
-<h1>Publishers#index</h1>
-<p>Find me in app/views/publishers/index.html.erb</p>
+<h1>Producenci</h1>
+
+<% if @publishers.any? %>
+  <ul>
+    <% @publishers.each do |publisher| %>
+      <li>
+        <%= link_to publisher.name, publisher_path(publisher) %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Brak dostępnych producentów.</p>
+<% end %>

@@ -1,2 +1,25 @@
-<h1>Publishers#show</h1>
-<p>Find me in app/views/publishers/show.html.erb</p>
+<h1><%= @publisher.name %></h1>
+
+<h2>Gry wydane przez <%= @publisher.name %>:</h2>
+
+<% if @publisher.games.any? %>
+  <ul>
+    <% @publisher.games.each do |game| %>
+      <li>
+        <%= link_to game.title, game_path(game) %>
+        - Cena: <strong><%= number_to_currency(game.price, unit: "PLN", format: "%n %u") %></strong>
+        <% if current_user %>
+          <%= button_to "Kup", libraries_path(game_id: game.id), method: :post, disabled: (current_user.games.exists?(game.id) || current_user.balance < game.price), data: { turbo: false } %>
+        <% else %>
+          <small>(<%= link_to "Zaloguj się", login_path %> aby kupić)</small>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Brak gier wydanych przez tego producenta.</p>
+<% end %>
+
+<%= link_to "Wróć do listy producentów", publishers_path %>
+<%= link_to "Wróć do listy gier", games_path %>
+

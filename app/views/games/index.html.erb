@@ -1,18 +1,24 @@
-<h1>Lista gier</h1>
+<h1>Wszystkie Gry</h1>
 
-<ul>
-  <% @games.each do |game| %>
-    <li>
-      <strong><%= game.title %></strong>
-      (<%= link_to "Zobacz szczegóły", game_path(game) %>)
-      
-      <% if current_user %>
-        <% if current_user.games.include?(game) %>
-          <button disabled>W bibliotece</button>
-        <% else %>
-          <%= button_to "Dodaj do biblioteki", libraries_path(game_id: game.id), method: :post, data: { turbo: false } %>
+
+<% if @games.any? %>
+  <ul>
+    <% @games.each do |game| %>
+      <li>
+        <% if game.image.attached? %>
+          <%= image_tag game.image, size: "50x50" %>
         <% end %>
-      <% end %>
-    </li>
-  <% end %>
-</ul>
+
+        <%= link_to game.title, game_path(game) %>
+        - Cena: <strong><%= number_to_currency(game.price, unit: "PLN", format: "%n %u") %></strong>
+        <% if current_user %>
+          <%= button_to "Kup", libraries_path(game_id: game.id), method: :post, disabled: (current_user.games.exists?(game.id) || current_user.balance < game.price), data: { turbo: false } %>
+        <% else %>
+          <small>(<%= link_to "Zaloguj się", login_path %> aby kupić)</small>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Brak dostępnych gier.</p>
+<% end %>

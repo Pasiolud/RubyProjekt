@@ -1,9 +1,25 @@
 <h1><%= @game.title %></h1>
 
 <p>
-  <strong>Wydawca:</strong> <%= @game.publisher.name if @game.publisher %><br>
-  <strong>Data premiery:</strong> <%= @game.release_date %>
+  <% if @game.image.attached? %>
+    <%= image_tag @game.image, size: "200x200" %>
+  <% end %><br>
+
+  <strong>Wydawca:</strong>
+  <% if @game.publisher %><%= link_to @game.publisher.name, publisher_path(@game.publisher) %><% end %><br>
+  <strong>Data premiery:</strong> <%= @game.release_date %><br>
+  <strong>Cena: <%= number_to_currency(@game.price, unit: "PLN", format: "%n %u") %></strong>
 </p>
+
+<% if current_user %>
+  <% if current_user.games.exists?(@game.id) %>
+    <p>Posiadasz tę grę w swojej bibliotece.</p>
+  <% else %>
+    <%= button_to "Kup grę", libraries_path(game_id: @game.id), method: :post, disabled: (current_user.balance < @game.price), data: { turbo: false } %>
+  <% end %>
+<% else %>
+  <p>(<%= link_to "Zaloguj się", login_path %> aby kupić tę grę)</p>
+<% end %>
 
 <h2>Przedmioty w grze</h2>
 
@@ -15,6 +31,8 @@
     <% end %>
   </p>
 <% end %>
+
+<%= link_to "Przejdź do Sklepu z przedmiotami dla tej gry", item_shop_path(@game) %>
 
 
 <hr>
@@ -35,7 +53,7 @@
   <p>Brak recenzji dla tej gry.</p>
 <% end %>
 
-<% if current_user %>
+<% if current_user && current_user.games.exists?(@game.id) %>
   <hr>
   <h3>Dodaj recenzję</h3>
   <%= form_with model: [@game, Review.new], local: true do |f| %>
@@ -52,6 +70,7 @@
     </div>
   <% end %>
 <% else %>
-  <p><a href="<%= login_path %>">Zaloguj się</a>, aby dodać recenzję.</p>
+  <p>
+    <% if current_user %>Musisz posiadać tę grę w swojej bibliotece, aby dodać recenzję.<% else %><a href="<%= login_path %>">Zaloguj się</a>, aby dodać recenzję.<% end %>
+  </p>
 <% end %>
-

@@ -1,0 +1,41 @@
+<h1>Dodaj nową grę</h1>
+
+<%= form_with model: [:admin, @game], local: true do |f| %>
+  <% if @game.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@game.errors.count, "błąd") %> uniemożliwił zapisanie gry:</h2>
+      <ul>
+        <% @game.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :title, "Tytuł" %><br>
+    <%= f.text_field :title %>
+  </div>
+  <div>
+    <%= f.label :release_date, "Data premiery" %><br>
+    <%= f.date_field :release_date %>
+  </div>
+  <div>
+    <%= f.label :publisher_id, "Wydawca" %><br>
+    <%= f.collection_select :publisher_id, @publishers, :id, :name, prompt: "Wybierz wydawcę" %>
+  </div>
+  <div>
+    <%= f.label :price, "Cena" %><br>
+    <%= f.number_field :price, step: 0.01, min: 0 %>
+  </div>
+  <div>
+    <%= f.label :image, "Obrazek gry" %><br>
+    <%= f.file_field :image %>
+  </div>
+
+  <div>
+    <%= f.submit "Dodaj grę" %>
+  </div>
+<% end %>
+
+<%= link_to "Wróć do listy gier", games_path %>

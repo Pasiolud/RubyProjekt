@@ -1,0 +1,24 @@
+<h1>Dodaj nowego producenta</h1>
+
+<%= form_with model: [:admin, @publisher], local: true do |f| %>
+  <% if @publisher.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@publisher.errors.count, "błąd") %> uniemożliwił zapisanie producenta:</h2>
+      <ul>
+        <% @publisher.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name, "Nazwa producenta" %><br>
+    <%= f.text_field :name %>
+  </div>
+  <div>
+    <%= f.submit "Dodaj producenta" %>
+  </div>
+<% end %>
+
+<%= link_to "Wróć do listy gier", games_path %>

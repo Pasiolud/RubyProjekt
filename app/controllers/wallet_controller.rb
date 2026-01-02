@@ -8,7 +8,7 @@ class WalletController < ApplicationController
   def top_up
     amount = params[:amount].to_d
     if amount > 0
-      current_user.update(balance: current_user.balance + amount)
+      current_user.update_attribute(:balance, (current_user.balance || 0) + amount)
       redirect_to wallet_path, notice: "Doładowano konto o #{amount} PLN. Twój stan konta: #{current_user.balance} PLN"
     else
       redirect_to wallet_path, alert: "Podaj poprawną kwotę."

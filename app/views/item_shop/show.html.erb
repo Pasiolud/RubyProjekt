@@ -4,10 +4,13 @@
 <% if @items.any? %>
   <ul>
     <% @items.each do |item| %>
-      <% quantity = current_user.inventories.where(item: item).count %>
       <% quantity = @inventory_counts[item.id] || 0 %>
       <% price = item.price || 0 %>
       <li>
+        <% if item.image.attached? %>
+          <%= image_tag item.image, size: "50x50" %>
+        <% end %>
+
         <strong><%= item.name %></strong> - Cena: <%= price %> PLN
         <% if quantity > 0 %>
           (Ilość w ekwipunku: <%= quantity %>)

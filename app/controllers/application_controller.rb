@@ -14,4 +14,8 @@ class ApplicationController < ActionController::Base
   def require_login
     redirect_to login_path, alert: "Musisz być zalogowany" unless logged_in?
   end
+
+  def require_admin
+    redirect_to root_path, alert: "Brak uprawnień administratora." unless current_user&.is_admin?
+  end
 end

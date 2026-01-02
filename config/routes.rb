@@ -39,6 +39,17 @@ Rails.application.routes.draw do
     post 'add_item', on: :member
   end
 
+  namespace :admin do
+    get '/', to: 'dashboard#index', as: :dashboard # Nowa trasa dla panelu admina
+    resources :games, only: [:new, :create, :edit, :update, :destroy] # Dodano :destroy
+    resources :items, only: [:new, :create, :edit, :update, :destroy] # Dodano :destroy
+    resources :publishers, only: [:new, :create, :edit, :update, :destroy] # Dodano :destroy
+
+    resources :games_dashboard, only: [:index]
+    resources :items_dashboard, only: [:index]
+    resources :publishers_dashboard, only: [:index]
+  end
+
   # Dla portfela
   resource :wallet, only: [:show], controller: 'wallet' do
     post :top_up

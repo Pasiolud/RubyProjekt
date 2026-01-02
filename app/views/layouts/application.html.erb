@@ -22,14 +22,29 @@
   <body>
     <header>
       <nav>
-        <%= link_to "Gry", root_path %> |
-        <% if current_user %>
-          <%= link_to "Moja biblioteka", libraries_path %> |
-          <%= link_to "Wyloguj", logout_path, method: :delete %>
-        <% else %>
-          <%= link_to "Zaloguj", login_path %> |
-          <%= link_to "Zarejestruj się", signup_path %>
-        <% end %>
+        <div class="nav-left">
+          <%= link_to "Gry", root_path %>
+          <% if current_user %>
+            <%= link_to "Moja biblioteka", libraries_path %>
+            <%= link_to "Producenci", publishers_path %>
+            <%= link_to "Sklep z przedmiotami", item_shop_index_path %>
+            <%= link_to "Grupy", groups_path %>
+            <% if current_user.is_admin? %>
+              <%= link_to "Panel Admina", admin_dashboard_path, style: "color: #ff4444;" %>
+            <% end %>
+          <% end %>
+        </div>
+
+        <div class="nav-right">
+          <% if current_user %>
+            <span>Portfel: <strong><%= number_to_currency(current_user.balance, unit: "PLN", format: "%n %u") %></strong></span>
+            <%= link_to "Doładuj", wallet_path %>
+            <%= button_to "Wyloguj", logout_path, method: :delete %>
+          <% else %>
+            <%= link_to "Zaloguj", login_path %>
+            <%= link_to "Zarejestruj się", signup_path %>
+          <% end %>
+        </div>
       </nav>
     </header>
 

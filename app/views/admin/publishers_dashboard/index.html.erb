@@ -1,0 +1,28 @@
+<h1>Zarządzaj Producentami</h1>
+
+<%= form_with url: admin_publishers_dashboard_index_path, method: :get, local: true do |form| %>
+  <%= form.label :search, "Szukaj producenta:" %>
+  <%= form.text_field :search, value: params[:search] %>
+  <%= form.submit "Szukaj" %>
+<% end %>
+
+<br>
+<%= link_to "Dodaj nowego producenta", new_admin_publisher_path %>
+
+<% if @publishers.any? %>
+  <ul>
+    <% @publishers.each do |publisher| %>
+      <li>
+        <%= publisher.name %>
+        <%= link_to "Edytuj", edit_admin_publisher_path(publisher) %>
+        <%= button_to "Usuń", admin_publisher_path(publisher), method: :delete, data: { confirm: "Czy na pewno chcesz usunąć producenta '#{publisher.name}'?" } %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Brak producentów do zarządzania.</p>
+<% end %>
+
+<hr>
+<%= link_to "Wróć do Panelu Administratora", admin_dashboard_path %> |
+<%= link_to "Wróć do strony głównej", root_path %>

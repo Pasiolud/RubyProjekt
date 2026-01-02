@@ -9,6 +9,7 @@ class ItemShopController < ApplicationController
   def show
     @game = Game.find(params[:id])
     @items = @game.items
+    @inventory_counts = current_user.inventories.where(item: @items).group(:item_id).count
   end
 
   def add_item

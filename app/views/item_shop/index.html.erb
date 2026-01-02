@@ -5,7 +5,7 @@
     <% @games.each do |game| %>
       <li>
         <strong><%= game.title %></strong>
-        (<%= link_to "Otwórz sklep", item_shop_path(game) %>)
+        <%= link_to "Otwórz sklep", item_shop_path(game) %>
       </li>
     <% end %>
   </ul>
