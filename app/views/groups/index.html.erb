@@ -19,6 +19,9 @@
     <li>
       <strong><%= group.name %></strong>
       <%= link_to "Wejdź", group_path(group) %>
+      <% if current_user && !group.users.include?(current_user) %>
+        <%= button_to "Dołącz", join_group_path(group), method: :post, data: { turbo: false } %>
+      <% end %>
     </li>
   <% end %>
 </ul>

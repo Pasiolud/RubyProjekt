@@ -4,6 +4,15 @@
 
 <hr>
 
+<% if @group.users.include?(current_user) %>
+  <h3>Dodaj wpis</h3>
+
+  <%= form_with model: [@group, GroupPost.new], data: { turbo: false } do |f| %>
+    <%= f.text_area :content %><br>
+    <%= f.submit "Dodaj wpis" %>
+  <% end %>
+<% end %>
+
 <h3>Wpisy</h3>
 
 <% @group.group_posts.each do |post| %>
@@ -20,17 +29,6 @@
       data: { turbo: false } %>
   <% end %>
 <% end %>
-
-<hr>
-
-<% if @group.users.include?(current_user) %>
-  <h3>Dodaj wpis</h3>
-
-  <%= form_with model: [@group, GroupPost.new], data: { turbo: false } do |f| %>
-    <%= f.text_area :content %><br>
-    <%= f.submit "Dodaj wpis" %>
-  <% end %>
-<% end %> <!-- tutaj zamykamy if -->
 
 <hr>
 

@@ -17,6 +17,8 @@ Rails.application.routes.draw do
   resources :groups do
     resources :group_posts, only: [:create, :destroy]
     delete :remove_user, on: :member
+    post :join, on: :member
+    delete :leave, on: :member
   end
 
   # Publishers
