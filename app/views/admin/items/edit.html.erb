@@ -1,5 +1,8 @@
 <h1>Edytuj przedmiot: <%= @item.name %></h1>
 
+
+
+
 <%= form_with model: [:admin, @item], local: true do |f| %>
   <% if @item.errors.any? %>
     <div id="error_explanation">

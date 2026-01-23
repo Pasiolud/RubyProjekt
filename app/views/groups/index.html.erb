@@ -1,7 +1,5 @@
 <h1>Grupy</h1>
-
 <h2>Utwórz nową grupę</h2>
-
 <%= form_with model: Group.new, url: groups_path, data: { turbo: false } do |f| %>
   <div>
     <%= f.label :name, "Nazwa grupy" %><br>
@@ -9,11 +7,8 @@
   </div>
   <%= f.submit "Utwórz grupę" %>
 <% end %>
-
 <hr>
-
 <h2>Dostępne grupy</h2>
-
 <ul>
   <% @groups.each do |group| %>
     <li>
@@ -23,5 +18,6 @@
         <%= button_to "Dołącz", join_group_path(group), method: :post, data: { turbo: false } %>
       <% end %>
     </li>
+    
   <% end %>
 </ul>

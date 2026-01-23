@@ -4,36 +4,36 @@
 
 <hr>
 
-<% if @group.users.include?(current_user) %>
-  <h3>Dodaj wpis</h3>
-
-  <%= form_with model: [@group, GroupPost.new], data: { turbo: false } do |f| %>
-    <%= f.text_area :content %><br>
-    <%= f.submit "Dodaj wpis" %>
+<%= turbo_frame_tag "group_posts_section" do %>
+  <% if @group.users.include?(current_user) %>
+    <h3>Dodaj wpis</h3>
+    <% #tu jest ten formularz co go turbo ogarnia %>
+    <%= form_with model: [@group, GroupPost.new] do |f| %>
+      <%= f.text_area :content %><br>
+      <%= f.submit "Dodaj wpis" %>
+    <% end %>
   <% end %>
+
+  <h3>Wpisy</h3>
+
+  <div id="posts_list">
+    <% @posts.each do |post| %>
+      <p id="<%= dom_id(post) %>">
+        <strong><%= post.user.name %></strong>
+        (<%= post.created_at.strftime("%d.%m.%Y %H:%M") %>)<br>
+        <%= post.content %>
+      </p>
+
+      <% if post.user == current_user %>
+        <%= button_to "Usuń",
+          group_group_post_path(@group, post),
+          method: :delete %>
+      <% end %>
+    <% end %>
+  </div>
 <% end %>
-
-<h3>Wpisy</h3>
-
-<% @group.group_posts.each do |post| %>
-  <p>
-    <strong><%= post.user.name %></strong>
-    (<%= post.created_at.strftime("%d.%m.%Y %H:%M") %>)<br>
-    <%= post.content %>
-  </p>
-
-  <% if post.user == current_user %>
-    <%= button_to "Usuń",
-      group_group_post_path(@group, post),
-      method: :delete,
-      data: { turbo: false } %>
-  <% end %>
-<% end %>
-
 <hr>
-
 <h2>Członkowie</h2>
-
 <ul>
   <% @group.users.each do |user| %>
     <li>

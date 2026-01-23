@@ -1,14 +1,16 @@
 <h1>Zarządzaj Przedmiotami</h1>
 
+
+
+
+
 <%= form_with url: admin_items_dashboard_index_path, method: :get, local: true do |form| %>
   <%= form.label :search, "Szukaj przedmiotu:" %>
   <%= form.text_field :search, value: params[:search] %>
   <%= form.submit "Szukaj" %>
 <% end %>
-
 <br>
 <%= link_to "Dodaj nowy przedmiot", new_admin_item_path %>
-
 <% if @items.any? %>
   <ul>
     <% @items.each do |item| %>
@@ -26,7 +28,6 @@
 <% else %>
   <p>Brak przedmiotów do zarządzania.</p>
 <% end %>
-
 <hr>
 <%= link_to "Wróć do Panelu Administratora", admin_dashboard_path %> |
 <%= link_to "Wróć do strony głównej", root_path %>

@@ -2,8 +2,8 @@ class ItemShopController < ApplicationController
   before_action :require_login
 
   def index
-    # Lista gier użytkownika (dla których ma bibliotekę)
-    @games = current_user.games
+    # wszystkie gry co maja jakies itemki
+    @games = current_user.games.joins(:items).distinct
   end
 
   def show
@@ -16,14 +16,16 @@ class ItemShopController < ApplicationController
     @item = Item.find(params[:id])
     price = @item.price || 0
 
+    # masz kase to kupuj
     if current_user.balance >= price
       ActiveRecord::Base.transaction do
+        # odejmij hajs i dodaj do plecaka
         current_user.update!(balance: current_user.balance - price)
         current_user.inventories.create!(item: @item)
       end
       redirect_to item_shop_path(@item.game), notice: "Kupiono przedmiot za #{price} PLN!"
     else
-      redirect_to item_shop_path(@item.game), alert: "Niewystarczające środki (Koszt: #{price} PLN)."
+      redirect_to item_shop_path(@item.game), alert: "Niewystarczające środki (Koszt: #{price} PLN)."# jak nie ma pieniazkow to elo
     end
   end
 

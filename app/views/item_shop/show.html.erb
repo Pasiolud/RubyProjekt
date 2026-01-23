@@ -8,7 +8,7 @@
       <% price = item.price || 0 %>
       <li>
         <% if item.image.attached? %>
-          <%= image_tag item.image, size: "50x50" %>
+          <%= image_tag item.image, size: "100x100" %>
         <% end %>
 
         <strong><%= item.name %></strong> - Cena: <%= price %> PLN

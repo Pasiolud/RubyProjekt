@@ -1,14 +1,11 @@
 <h1>Zarządzaj Grami</h1>
-
 <%= form_with url: admin_games_dashboard_index_path, method: :get, local: true do |form| %>
   <%= form.label :search, "Szukaj gry:" %>
   <%= form.text_field :search, value: params[:search] %>
   <%= form.submit "Szukaj" %>
 <% end %>
-
 <br>
 <%= link_to "Dodaj nową grę", new_admin_game_path %>
-
 <% if @games.any? %>
   <ul>
     <% @games.each do |game| %>
@@ -26,6 +23,9 @@
 <% else %>
   <p>Brak gier do zarządzania.</p>
 <% end %>
+
+
+
 
 <hr>
 <%= link_to "Wróć do Panelu Administratora", admin_dashboard_path %> |

@@ -28,6 +28,7 @@
             <%= link_to "Moja biblioteka", libraries_path %>
             <%= link_to "Producenci", publishers_path %>
             <%= link_to "Sklep z przedmiotami", item_shop_index_path %>
+            <%= link_to "Moje przedmioty", inventories_path %>
             <%= link_to "Grupy", groups_path %>
             <% if current_user.is_admin? %>
               <%= link_to "Panel Admina", admin_dashboard_path, style: "color: #ff4444;" %>

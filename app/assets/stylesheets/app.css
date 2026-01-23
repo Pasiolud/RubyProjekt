@@ -93,8 +93,8 @@ li:hover {
 img {
   max-width: 100%;
   height: auto;
-  display: block;
-  margin-bottom: 10px;
+  display: block; /* Upewnia się, że obrazek jest elementem blokowym */
+  margin: 0 auto 10px auto; /* Wyśrodkowuje obrazek i dodaje dolny margines */
   border: 1px solid #000;
 }
 

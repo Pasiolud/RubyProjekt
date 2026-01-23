@@ -3,7 +3,8 @@ class Admin::ItemsController < ApplicationController
 
   def new
     @item = Item.new
-    @games = Game.all # Potrzebne do wyboru gry, do której należy przedmiot
+    # pobiea gry bo bez tego nie wybierzesz przedmiotu
+    @games = Game.all
   end
 
   def create
@@ -32,11 +33,10 @@ class Admin::ItemsController < ApplicationController
   end
 
   def destroy
+    # usun przedmiot z bazy
     @item = Item.find(params[:id])
     @item.destroy
     redirect_to admin_dashboard_path, notice: "Przedmiot '#{@item.name}' został usunięty pomyślnie!"
-  rescue ActiveRecord::DeleteRestrictionError => e
-    redirect_to admin_dashboard_path, alert: "Nie można usunąć przedmiotu '#{@item.name}': #{e.message}"
   end
 
   private

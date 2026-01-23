@@ -4,8 +4,7 @@ class Admin::GamesDashboardController < ApplicationController
   def index
     @games = Game.all.order(:title)
     if params[:search].present?
-      # Używamy ILIKE dla case-insensitive search w PostgreSQL
-      # Jeśli używasz innej bazy danych, możesz potrzebować LIKE
+      # szukajka po tytule
       @games = @games.where("title ILIKE ?", "%#{params[:search]}%")
     end
   end

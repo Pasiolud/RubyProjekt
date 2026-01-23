@@ -3,29 +3,32 @@ class GroupPostsController < ApplicationController
   before_action :set_group
 
   def create
+    # tu sie robi nowy post w grupie
     post = @group.group_posts.new(group_post_params)
     post.user = current_user
 
     if post.save
-      redirect_to @group, notice: "Dodano wpis"
+      # przekieruj po dodaniu zeby turbo zadzialalo
+      redirect_to group_path(@group), notice: "Dodano wpis", status: :see_other
     else
-      redirect_to @group, alert: "Treść nie może być pusta"
+      # jak puste to wywal blad
+      redirect_to group_path(@group), alert: "Treść nie może być pusta", status: :see_other# e
     end
   end
 
   def destroy
+    # usuwanie posta ale sprawdz czy to admin albo wlasciciel
     post = @group.group_posts.find(params[:id])
 
-    unless current_user == @group.users.first
-      return redirect_to @group, alert: "Brak uprawnień"
+    unless current_user == @group.users.first || post.user == current_user
+      return redirect_to group_path(@group), alert: "Brak uprawnień", status: :see_other
     end
 
     post.destroy
-    redirect_to @group, notice: "Wpis usunięty"
+    redirect_to group_path(@group), notice: "Wpis usunięty", status: :see_other
   end
 
   private
-
   def set_group
     @group = Group.find(params[:group_id])
   end

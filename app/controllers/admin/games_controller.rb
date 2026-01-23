@@ -3,7 +3,8 @@ class Admin::GamesController < ApplicationController
 
   def new
     @game = Game.new
-    @publishers = Publisher.all # Potrzebne do wyboru wydawcy w formularzu
+    # lista wydawcow zeby bylo z czego wybrac
+    @publishers = Publisher.all
   end
 
   def create
@@ -32,11 +33,10 @@ class Admin::GamesController < ApplicationController
   end
 
   def destroy
+    # wywal gierke z systemu
     @game = Game.find(params[:id])
     @game.destroy
     redirect_to admin_dashboard_path, notice: "Gra '#{@game.title}' została usunięta pomyślnie!"
-  rescue ActiveRecord::DeleteRestrictionError => e
-    redirect_to admin_dashboard_path, alert: "Nie można usunąć gry '#{@game.title}': #{e.message}"
   end
 
   private

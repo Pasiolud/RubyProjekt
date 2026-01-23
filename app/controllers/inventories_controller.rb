@@ -2,13 +2,22 @@ class InventoriesController < ApplicationController
   before_action :require_login
 
   def index
-    # Pobieramy gry, które użytkownik ma w bibliotece
-    @games = current_user.games.includes(:items)
+    # wez te gry co user ma w bibliotece i ich itemy
+    user_inventories = current_user.inventories.includes(item: :game)
+    # pogrupuj to po grach zeby byl porzadek
+    @games_with_owned_items = {}
+    user_inventories.each do |inventory|
+      game = inventory.item.game
+      @games_with_owned_items[game] ||= []
+      @games_with_owned_items[game] << inventory.item
+    end
+    # ile sztuk danego itema mamy
+    @item_quantities = user_inventories.group(:item_id).count
   end
 
   def add_item
   item = Item.find(params[:item_id])
-  # Tworzymy nowy wpis, nawet jeśli użytkownik już ma taki przedmiot
+  # stworz wpis nawet jak juz cos takiego ma
   current_user.inventories.create!(item: item)
   redirect_to my_inventory_path, notice: "#{item.name} dodano do ekwipunku!"
   end

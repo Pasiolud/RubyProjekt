@@ -6,7 +6,7 @@
     <% @games.each do |game| %>
       <li>
         <% if game.image.attached? %>
-          <%= image_tag game.image, size: "50x50" %>
+          <%= image_tag game.image, size: "150x150" %>
         <% end %>
 
         <%= link_to game.title, game_path(game) %>

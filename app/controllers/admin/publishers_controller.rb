@@ -28,11 +28,10 @@ class Admin::PublishersController < ApplicationController
   end
 
   def destroy
+    # wywal producenta
     @publisher = Publisher.find(params[:id])
     @publisher.destroy
     redirect_to admin_dashboard_path, notice: "Producent '#{@publisher.name}' został usunięty pomyślnie!"
-  rescue ActiveRecord::DeleteRestrictionError => e
-    redirect_to admin_dashboard_path, alert: "Nie można usunąć producenta '#{@publisher.name}': #{e.message}"
   end
 
   private
