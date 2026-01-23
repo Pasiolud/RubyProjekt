@@ -11,9 +11,6 @@
 # It's strongly recommended that you check this file into your version control system.
 
 ActiveRecord::Schema[8.1].define(version: 2026_01_02_184436) do
-  # These are extensions that must be enabled in order to support this database
-  enable_extension "pg_catalog.plpgsql"
-
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -44,8 +41,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_02_184436) do
 
   create_table "game_genres", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.bigint "game_id", null: false
-    t.bigint "genre_id", null: false
+    t.integer "game_id", null: false
+    t.integer "genre_id", null: false
     t.datetime "updated_at", null: false
     t.index ["game_id"], name: "index_game_genres_on_game_id"
     t.index ["genre_id"], name: "index_game_genres_on_genre_id"
@@ -54,7 +51,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_02_184436) do
   create_table "games", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.decimal "price", precision: 10, scale: 2, default: "0.0", null: false
-    t.bigint "publisher_id", null: false
+    t.integer "publisher_id", null: false
     t.date "release_date"
     t.string "title"
     t.datetime "updated_at", null: false
@@ -70,40 +67,40 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_02_184436) do
   create_table "group_posts", force: :cascade do |t|
     t.text "content"
     t.datetime "created_at", null: false
-    t.bigint "group_id", null: false
+    t.integer "group_id", null: false
     t.datetime "updated_at", null: false
-    t.bigint "user_id", null: false
+    t.integer "user_id", null: false
     t.index ["group_id"], name: "index_group_posts_on_group_id"
     t.index ["user_id"], name: "index_group_posts_on_user_id"
   end
 
   create_table "groups", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.bigint "creator_id"
+    t.integer "creator_id", null: false
     t.string "name"
     t.datetime "updated_at", null: false
     t.index ["creator_id"], name: "index_groups_on_creator_id"
   end
 
   create_table "groups_users", id: false, force: :cascade do |t|
-    t.bigint "group_id", null: false
-    t.bigint "user_id", null: false
+    t.integer "group_id", null: false
+    t.integer "user_id", null: false
   end
 
   create_table "inventories", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.bigint "item_id", null: false
+    t.integer "item_id", null: false
     t.string "item_name"
     t.integer "quantity"
     t.datetime "updated_at", null: false
-    t.bigint "user_id", null: false
+    t.integer "user_id", null: false
     t.index ["item_id"], name: "index_inventories_on_item_id"
     t.index ["user_id"], name: "index_inventories_on_user_id"
   end
 
   create_table "items", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.bigint "game_id", null: false
+    t.integer "game_id", null: false
     t.string "name", null: false
     t.decimal "price", precision: 10, scale: 2, default: "0.0", null: false
     t.datetime "updated_at", null: false
@@ -112,11 +109,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_02_184436) do
 
   create_table "libraries", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.bigint "game_id", null: false
+    t.integer "game_id", null: false
     t.date "purchase_date"
     t.string "status"
     t.datetime "updated_at", null: false
-    t.bigint "user_id", null: false
+    t.integer "user_id", null: false
     t.index ["game_id"], name: "index_libraries_on_game_id"
     t.index ["user_id"], name: "index_libraries_on_user_id"
   end
@@ -130,10 +127,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_02_184436) do
   create_table "reviews", force: :cascade do |t|
     t.text "content"
     t.datetime "created_at", null: false
-    t.bigint "game_id", null: false
+    t.integer "game_id", null: false
     t.integer "rating"
     t.datetime "updated_at", null: false
-    t.bigint "user_id", null: false
+    t.integer "user_id", null: false
     t.index ["game_id"], name: "index_reviews_on_game_id"
     t.index ["user_id"], name: "index_reviews_on_user_id"
   end
