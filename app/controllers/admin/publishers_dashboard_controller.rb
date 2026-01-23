@@ -5,7 +5,7 @@ class Admin::PublishersDashboardController < ApplicationController
     @publishers = Publisher.all.order(:name)
     if params[:search].present?
       # szukajka producentow
-      @publishers = @publishers.where("name ILIKE ?", "%#{params[:search]}%")
+      @publishers = @publishers.where("name LIKE ?", "%#{params[:search]}%")
     end
   end
 end

@@ -5,7 +5,7 @@ class Admin::ItemsDashboardController < ApplicationController
     @items = Item.all.order(:name)
     if params[:search].present?
       # szukajka po nazwie przedmiotu
-      @items = @items.where("name ILIKE ?", "%#{params[:search]}%")
+      @items = @items.where("name LIKE ?", "%#{params[:search]}%")
     end
   end
 end

@@ -1,22 +1,16 @@
 default: &default
-  adapter: postgresql
-  encoding: unicode
-  host: 127.0.0.1
-  username: postgres
-  password: root
-  port: 5432
+  adapter: sqlite3
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  timeout: 5000
 
 development:
   <<: *default
-  database: game_library_development
+  database: storage/development.sqlite3
 
 test:
   <<: *default
-  database: game_library_test
+  database: storage/test.sqlite3
 
 production:
   <<: *default
-  database: game_library_production
-  username: game_library
-  password: <%= ENV["GAME_LIBRARY_DATABASE_PASSWORD"] %>
+  database: storage/production.sqlite3

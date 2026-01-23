@@ -5,7 +5,7 @@ class Admin::GamesDashboardController < ApplicationController
     @games = Game.all.order(:title)
     if params[:search].present?
       # szukajka po tytule
-      @games = @games.where("title ILIKE ?", "%#{params[:search]}%")
+      @games = @games.where("title LIKE ?", "%#{params[:search]}%")
     end
   end
 end
